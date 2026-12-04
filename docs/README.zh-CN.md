@@ -1,5 +1,7 @@
 # Restretch Simple
 
+[下载插件安装包](https://github.com/zlyang3/restretch-simple/releases/download/v0.1.0/Restretch-Simple-0.1.0.zip)
+
 [English](../README.md)
 
 沿一个世界轴调整模型尺寸。青色区间负责伸缩，两端只平移，沿该轴的宽度保持不变。

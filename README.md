@@ -1,5 +1,7 @@
 # Restretch Simple
 
+[Download install ZIP](https://github.com/zlyang3/restretch-simple/releases/download/v0.1.0/Restretch-Simple-0.1.0.zip)
+
 [中文说明](docs/README.zh-CN.md)
 
 Resize a model along one world axis. Move two boundaries to choose what stretches. Everything outside them keeps its width along that axis.
@@ -8,7 +10,7 @@ Resize a model along one world axis. Move two boundaries to choose what stretche
 
 ## Try it
 
-1. Download the install ZIP from Releases when available, or run `python build.py` in this folder. Install the ZIP in dist without extracting it. In Blender Preferences use Add-ons → Install (3.6) or Install from Disk (4.2+). Enable Restretch Simple.
+1. Download the install ZIP from Releases, or run `python build.py` in this folder. Install the ZIP in dist without extracting it. In Blender Preferences use Add-ons → Install (3.6) or Install from Disk (4.2+). Enable Restretch Simple.
 2. Open [Window.blend](Window.blend). Select all five mesh parts in Object Mode. In the viewport press F3 and search for Restretch Simple.
 3. Drag either cyan boundary in the viewport or on the bottom strip. Keep both uprights outside the stretch zone. S toggles snapping to projected vertex positions.
 4. Press P once for a centered resize. Press N, type 180cm and press Enter to preview. Both uprights stay 10 cm wide.

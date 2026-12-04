@@ -1,0 +1,39 @@
+name: Publish Restretch Simple
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag
+        required: true
+        type: string
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          persist-credentials: false
+      - run: python3 -m py_compile restretch_simple/__init__.py
+      - run: python3 build.py
+      - name: Publish installable ZIP and practice scene
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${RELEASE_TAG#v}"
+          unzip -t "dist/Restretch-Simple-$version.zip"
+          file="dist/Restretch-Simple-$version.zip"
+          test -f "$file"
+          gh release create "$RELEASE_TAG" --verify-tag --title "Restretch Simple $version" --notes "Resize selected meshes along one axis while preserving both ends.
+
+          **Install** â€” Download Restretch-Simple-$version.zip below and keep it zipped. In Blender Preferences, use Install from Disk (4.2+) or Add-ons â†’ Install (3.6). Enable Restretch Simple.
+
+          **Try it** â€” Open the optional Window.blend scene and press F3 â†’ Restretch Simple. See the [illustrated guide](https://github.com/zlyang3/restretch-simple#try-it).
+
+          The automatic source archives require a build step." "$file" Window.blend
